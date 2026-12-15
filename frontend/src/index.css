@@ -1,0 +1,70 @@
+/* Bootstrap does most of the styling; these are the few layout rules it can't express. */
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* Navbar on top, then sidebar + page filling the rest of the screen. */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.app-body {
+  display: flex;
+  flex: 1;
+  min-height: 0; /* lets children scroll instead of growing the page */
+}
+
+.app-sidebar {
+  width: 250px;
+  flex-shrink: 0;
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+}
+
+/* Chat page: messages scroll, input stays at the bottom. */
+.chat-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.chat-scroll {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.chat-bubble {
+  max-width: min(100%, 860px);
+}
+
+.chat-bubble-user {
+  max-width: min(85%, 640px);
+}
+
+.results-table-wrap {
+  max-height: 360px;
+  overflow: auto;
+}
+
+.results-table-wrap thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.example-question {
+  cursor: pointer;
+}
+
+.example-question:hover {
+  border-color: var(--bs-primary) !important;
+}
